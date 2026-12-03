@@ -54,7 +54,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    // Safari ends an IME composition before the Enter keydown, so isComposing is
+    // already false. keyCode 229 marks a key the IME handled
+    const isImeKey = e.nativeEvent.isComposing || e.keyCode === 229
+    if (e.key === 'Enter' && !e.shiftKey && !isImeKey) {
       e.preventDefault()
       handleSubmit()
     }
